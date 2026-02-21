@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snow Web Development | Premium Websites That Convert</title>
+    <meta name="description" content="Professional web design agency creating modern, high-converting websites for businesses. Fast delivery, affordable pricing, premium quality.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        snow: {
+                            dark: '#020617',
+                            navy: '#0f172a',
+                            blue: '#1e293b',
+                            accent: '#3b82f6',
+                            glow: '#60a5fa',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #3b82f6, 0 0 10px #3b82f6' },
+                            '100%': { boxShadow: '0 0 20px #3b82f6, 0 0 30px #60a5fa' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #020617;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        .hero-gradient {
+            background: radial-gradient(ellipse at top, #1e293b 0%, #020617 50%, #000000 100%);
+        }
+        
+        .glow-button {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 60px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .price-popular {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #3b82f6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-popular::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: #3b82f6;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="glass-card border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="snowflake" class="w-8 h-8 text-blue-400"></i>
+                        <span class="text-2xl font-bold tracking-tight">Snow<span class="text-blue-400">Web</span></span>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Home</a>
+                        <a href="#about" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">About</a>
+                        <a href="#services" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Services</a>
+                        <a href="#portfolio" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Portfolio</a>
+                        <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-medium transition-all glow-button">
+                            Get Started
+                        </a>
+                    </div>
+                    
+                    <button class="md:hidden text-white" id="mobile-menu-btn">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden bg-snow-navy border-t border-white/10" id="mobile-menu">
+                <div class="px-4 pt-2 pb-6 space-y-2">
+                    <a href="#home" class="block py-3 text-gray-300 hover:text-white transition-colors">Home</a>
+                    <a href="#about" class="block py-3 text-gray-300 hover:text-white transition-colors">About</a>
+                    <a href="#services" class="block py-3 text-gray-300 hover:text-white transition-colors">Services</a>
+                    <a href="#portfolio" class="block py-3 text-gray-300 hover:text-white transition-colors">Portfolio</a>
+                    <a href="#contact" class="block py-3 text-blue-400 font-medium">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center hero-gradient grid-pattern pt-20 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 scroll-reveal">
+                <span class="flex h-2 w-2 rounded-full bg-blue-400 animate-pulse"></span>
+                <span class="text-sm text-gray-300">Trusted by 50+ Businesses Worldwide</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight scroll-reveal" style="transition-delay: 100ms;">
+                Modern Websites That<br>
+                <span class="gradient-text">Bring Customers</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto font-light scroll-reveal" style="transition-delay: 200ms;">
+                We create fast, modern, high-converting websites that help businesses grow online with affordable premium solutions.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 scroll-reveal" style="transition-delay: 300ms;">
+                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all glow-button flex items-center space-x-2">
+                    <span>Get Your Website</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#portfolio" class="glass-card hover:bg-white/10 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all flex items-center space-x-2 border border-white/20">
+                    <i data-lucide="play-circle" class="w-5 h-5"></i>
+                    <span>View Demo</span>
+                </a>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto scroll-reveal" style="transition-delay: 400ms;">
+                <div class="glass-card p-6 rounded-2xl flex items-center space-x-4">
+                    <div class="bg-blue-600/20 p-3 rounded-full">
+                        <i data-lucide="zap" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-semibold text-white">Fast Delivery</h3>
+                        <p class="text-sm text-gray-400">2 Days Delivery</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl flex items-center space-x-4">
+                    <div class="bg-blue-600/20 p-3 rounded-full">
+                        <i data-lucide="wallet" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-semibold text-white">Affordable</h3>
+                        <p class="text-sm text-gray-400">Premium Quality</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl flex items-center space-x-4">
+                    <div class="bg-blue-600/20 p-3 rounded-full">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-semibold text-white">Modern Design</h3>
+                        <p class="text-sm text-gray-400">Latest UI/UX Trends</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-snow-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">About Us</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold mb-6">Crafting Digital Excellence for Modern Businesses</h3>
+                    <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                        Snow Web Development is a cutting-edge web agency dedicated to transforming businesses through powerful digital experiences. We combine AI-powered development workflows with creative excellence to deliver websites that don't just look stunning—they perform.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Our mission is simple: provide enterprise-level web solutions at prices local businesses can afford. With our streamlined process, we deliver premium websites in just 2 days, complete with free minor edits to ensure your complete satisfaction.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-blue-400 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-white">AI-Powered Development</h4>
+                                <p class="text-sm text-gray-400">Faster, smarter coding</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-blue-400 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-white">Lightning Fast</h4>
+                                <p class="text-sm text-gray-400">48-hour delivery</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-blue-400 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-white">Mobile First</h4>
+                                <p class="text-sm text-gray-400">Perfect on all devices</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-blue-400 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-white">SEO Optimized</h4>
+                                <p class="text-sm text-gray-400">Rank higher on Google</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative scroll-reveal">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl blur-2xl opacity-20 transform rotate-6"></div>
+                    <img src="http://static.photos/technology/640x360/42" alt="Modern Web Development" class="relative rounded-3xl shadow-2xl border border-white/10 w-full object-cover h-[500px]">
+                    
+                    <!-- Floating Stats Card -->
+                    <div class="absolute -bottom-6 -left-6 glass-card p-6 rounded-2xl border border-white/20 shadow-xl">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-blue-600/20 p-3 rounded-full">
+                                <i data-lucide="trending-up" class="w-8 h-8 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-white">50+</p>
+                                <p class="text-sm text-gray-400">Happy Clients</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-snow-navy relative overflow-hidden">
+        <div class="absolute inset-0 grid-pattern opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">Pricing</h2>
+                <h3 class="text-4xl md:text-5xl font-bold mb-4">Choose Your Package</h3>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Professional websites at unbeatable prices. All packages include free minor edits and 2-day delivery.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="glass-card rounded-3xl p-8 scroll-reveal relative group">
+                    <div class="mb-6">
+                        <h4 class="text-xl font-semibold text-gray-300 mb-2">Basic Website</h4>
+                        <div class="flex items-baseline space-x-1">
+                            <span class="text-4xl font-bold text-white">₹999</span>
+                            <span class="text-gray-400">/one-time</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>1-Page Business Site</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Mobile Responsive</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Basic SEO Setup</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Contact Form Integration</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>2 Days Delivery</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Free Minor Edits</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="#contact" class="block w-full py-4 rounded-xl border border-white/20 text-center font-semibold text-white hover:bg-white/5 transition-all">
+                        Get Started
+                    </a>
+                </div>
+                
+                <!-- Business Plan -->
+                <div class="price-popular rounded-3xl p-8 scroll-reveal relative group transform md:-translate-y-4 shadow-2xl shadow-blue-900/20">
+                    <div class="mb-6">
+                        <h4 class="text-xl font-semibold text-white mb-2">Business Website</h4>
+                        <div class="flex items-baseline space-x-1">
+                            <span class="text-5xl font-bold text-white">₹1999</span>
+                            <span class="text-gray-400">/one-time</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3 text-gray-200">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Multi-Page Website (5 pages)</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-200">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Modern Premium Design</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-200">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Advanced Contact Forms</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-200">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Social Media Integration</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-200">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Google Maps Integration</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-200">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>2 Days Delivery</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-200">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Free Minor Edits</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="#contact" class="block w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-center font-semibold text-white transition-all glow-button">
+                        Get Started
+                    </a>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="glass-card rounded-3xl p-8 scroll-reveal relative group">
+                    <div class="mb-6">
+                        <h4 class="text-xl font-semibold text-gray-300 mb-2">Premium Website</h4>
+                        <div class="flex items-baseline space-x-1">
+                            <span class="text-4xl font-bold text-white">₹3999</span>
+                            <span class="text-gray-400">/one-time</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Advanced Design & Animations</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>10+ Pages Included</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Full SEO Optimization</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Custom Graphics & Icons</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Speed Optimization</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>2 Days Delivery</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-400"></i>
+                            <span>Free Minor Edits</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="#contact" class="block w-full py-4 rounded-xl border border-white/20 text-center font-semibold text-white hover:bg-white/5 transition-all">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-400 flex items-center justify-center space-x-2">
+                    <i data-lucide="info" class="w-4 h-4"></i>
+                    <span>All prices inclusive of GST. Hosting not included but available at additional cost.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-snow-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">Portfolio</h2>
+                <h3 class="text-4xl md:text-5xl font-bold mb-4">See Our Work in Action</h3>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Preview our demo websites designed for different industries. Each template is fully customizable.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Gym Website -->
+                <div class="group scroll-reveal">
+                    <div class="relative overflow-hidden rounded-2xl mb-6 border border-white/10">
+                        <img src="http://static.photos/sport/640x360/1" alt="Gym Website Demo" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-snow-dark via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-blue-600/80 backdrop-blur-sm rounded-full text-xs font-medium text-white">Fitness</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-2">PowerFit Gym</h4>
+                    <p class="text-gray-400 mb-4">Modern gym website with class schedules, trainer profiles, and membership signup.</p>
+                    <button onclick="showPreview('gym')" class="flex items-center space-x-2 text-blue-400 hover:text-blue-300 font-medium transition-colors">
+                        <span>Preview Website</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                
+                <!-- Coaching Website -->
+                <div class="group scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="relative overflow-hidden rounded-2xl mb-6 border border-white/10">
+                        <img src="http://static.photos/education/640x360/2" alt="Coaching Website Demo" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-snow-dark via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-purple-600/80 backdrop-blur-sm rounded-full text-xs font-medium text-white">Education</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-2">Success Coaching</h4>
+                    <p class="text-gray-400 mb-4">Professional coaching center website with course listings, success stories, and enrollment forms.</p>
+                    <button onclick="showPreview('coaching')" class="flex items-center space-x-2 text-blue-400 hover:text-blue-300 font-medium transition-colors">
+                        <span>Preview Website</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                
+                <!-- Cafe Website -->
+                <div class="group scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="relative overflow-hidden rounded-2xl mb-6 border border-white/10">
+                        <img src="http://static.photos/restaurant/640x360/3" alt="Cafe Website Demo" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-snow-dark via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-orange-600/80 backdrop-blur-sm rounded-full text-xs font-medium text-white">Food & Dining</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-2">Brew & Bite Café</h4>
+                    <p class="text-gray-400 mb-4">Elegant restaurant website with digital menu, reservation system, and gallery showcase.</p>
+                    <button onclick="showPreview('cafe')" class="flex items-center space-x-2 text-blue-400 hover:text-blue-300 font-medium transition-colors">
+                        <span>Preview Website</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-snow-navy relative">
+        <div class="absolute inset-0 grid-pattern opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">Why Choose Us</h2>
+                <h3 class="text-4xl md:text-5xl font-bold mb-4">The Snow Web Advantage</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl scroll-reveal">
+                    <div class="bg-blue-600/20 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="timer" class="w-7 h-7 text-blue-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Lightning Fast Delivery</h4>
+                    <p class="text-gray-400">Get your professional website live in just 2 days. Our AI-powered workflow ensures rapid turnaround without compromising quality.</p>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="bg-green-600/20 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="badge-dollar-sign" class="w-7 h-7 text-green-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Affordable Pricing</h4>
+                    <p class="text-gray-400">Enterprise-quality websites at a fraction of the cost. Transparent pricing with no hidden fees or surprise charges.</p>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="bg-purple-600/20 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="palette" class="w-7 h-7 text-purple-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Modern UI/UX Design</h4>
+                    <p class="text-gray-400">Stay ahead of competitors with cutting-edge design trends. We create visually stunning interfaces that captivate visitors.</p>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl scroll-reveal">
+                    <div class="bg-pink-600/20 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-pink-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Mobile First Approach</h4>
+                    <p class="text-gray-400">Every website we build is fully responsive, ensuring perfect display on smartphones, tablets, and desktops.</p>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="bg-yellow-600/20 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="trending-up" class="w-7 h-7 text-yellow-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Conversion Focused</h4>
+                    <p class="text-gray-400">We don't just make pretty websites—we build high-converting platforms that turn visitors into paying customers.</p>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="bg-cyan-600/20 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="headphones" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Free Minor Edits</h4>
+                    <p class="text-gray-400">We include free minor revisions with every package to ensure your website perfectly matches your vision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-snow-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">Testimonials</h2>
+                <h3 class="text-4xl md:text-5xl font-bold mb-4">What Our Clients Say</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl scroll-reveal relative">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Snow Web Development transformed our local gym's online presence completely. The website they built increased our membership inquiries by 200% in just one month. Incredible value for money!"</p>
+                    <div class="flex items-center space-x-4">
+                        <img src="http://static.photos/people/200x200/11" alt="Client" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-white">Rajesh Patel</h4>
+                            <p class="text-sm text-gray-400">Owner, FitLife Gym Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl scroll-reveal relative" style="transition-delay: 100ms;">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"As a coaching center, we needed a professional site fast. Snow Web delivered in exactly 2 days! The design is modern, the contact forms work perfectly, and our student enrollment has significantly increased."</p>
+                    <div class="flex items-center space-x-4">
+                        <img src="http://static.photos/people/200x200/22" alt="Client" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-white">Priya Sharma</h4>
+                            <p class="text-sm text-color-400">Director, Excel Coaching Centre</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl scroll-reveal relative" style="transition-delay: 200ms;">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Our café needed an online menu and reservation system. The team at Snow Web created a stunning website that perfectly captures our brand. Customers constantly compliment us on how professional it looks!"</p>
+                    <div class="flex items-center space-x-4">
+                        <img src="http://static.photos/people/200x200/33" alt="Client" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-white">Amit Kumar</h4>
+                            <p class="text-sm text-gray-400">Owner, The Coffee House</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-snow-navy relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+            <div class="scroll-reveal">
+                <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">Contact Us</h2>
+                <h3 class="text-4xl md:text-6xl font-bold mb-6">Ready to Grow Your Business Online?</h3>
+                <p class="text-xl text-gray-400 mb-12">Contact Snow Web Development today and get your professional website delivered in 2 days. Join 50+ satisfied business owners who have transformed their digital presence.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <a href="https://wa.me/917651838478" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all glow-button flex items-center space-x-3 w-full sm:w-auto justify-center">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                    <a href="mailto:contact@snowweb.dev" class="glass-card hover:bg-white/10 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all flex items-center space-x-3 border border-white/20 w-full sm:w-auto justify-center">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                        <span>Send Email</span>
+                    </a>
+                </div>
+                
+                <div class="glass-card inline-flex items-center space-x-6 px-8 py-4 rounded-full border border-white/10">
+                    <div class="flex items-center space-x-2 text-gray-300">
+                        <i data-lucide="clock" class="w-5 h-5 text-blue-400"></i>
+                        <span>2 Day Delivery</span>
+                    </div>
+                    <div class="w-px h-6 bg-white/20"></div>
+                    <div class="flex items-center space-x-2 text-gray-300">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-blue-400"></i>
+                        <span>100% Satisfaction</span>
+                    </div>
+                    <div class="w-px h-6 bg-white/20"></div>
+                    <div class="flex items-center space-x-2 text-gray-300">
+                        <i data-lucide="refresh-ccw" class="w-5 h-5 text-blue-400"></i>
+                        <span>Free Edits</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-snow-dark border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="snowflake" class="w-6 h-6 text-blue-400"></i>
+                        <span class="text-xl font-bold">Snow<span class="text-blue-400">Web</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4 max-w-sm">Premium web design agency helping businesses grow online with modern, high-converting websites delivered in 2 days.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition-colors">Basic Website</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Business Website</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Premium Website</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">SEO Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2024 Snow Web Development. All rights reserved.</p>
+                <p class="text-gray-500 text-sm mt-2 md:mt-0">Made with ❄️ in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closePreview()"></div>
+        <div class="absolute inset-4 md:inset-10 bg-snow-navy rounded-2xl border border-white/20 overflow-hidden flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b border-white/10">
+                <h3 id="previewTitle" class="text-lg font-semibold text-white">Website Preview</h3>
+                <button onclick="closePreview()" class="text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="flex-1 bg-white relative overflow-auto">
+                <div class="absolute inset-0 flex items-center justify-center bg-gray-100">
+                    <div class="text-center p-8">
+                        <i data-lucide="monitor" class="w-16 h-16 text-gray-400 mx-auto mb-4"></i>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Demo Preview</h4>
+                        <p class="text-gray-600 mb-4">This is where your live website preview would appear.</p>
+                        <p id="previewDescription" class="text-sm text-gray-500">Loading preview...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
